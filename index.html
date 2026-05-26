@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Digital - Cajero</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- PANTALLA DE AUTENTICACIÓN -->
+    <div id="authScreen" class="screen active">
+        <!-- LOGIN -->
+        <div id="loginForm" class="auth-container">
+            <div class="card">
+                <div class="card-header">
+                    <h1>Banco Digital</h1>
+                    <p class="subtitle">Inicia sesión en tu cuenta</p>
+                </div>
+                
+                <form id="loginFormElement" class="form">
+                    <div class="form-group">
+                        <label for="loginUser">Usuario</label>
+                        <input 
+                            type="text" 
+                            id="loginUser" 
+                            placeholder="Ingresa tu usuario"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <input 
+                            type="password" 
+                            id="loginPassword" 
+                            placeholder="Ingresa tu contraseña"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Iniciar Sesión
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    <p>¿No tienes cuenta? 
+                        <button type="button" id="switchToRegister" class="link-btn">
+                            Regístrate aquí
+                        </button>
+                    </p>
+                </div>
+
+                <div id="loginError" class="alert alert-error" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- REGISTRO -->
+        <div id="registerForm" class="auth-container" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h1>Crear Cuenta</h1>
+                    <p class="subtitle">Regístrate en nuestro banco digital</p>
+                </div>
+                
+                <form id="registerFormElement" class="form">
+                    <div class="form-group">
+                        <label for="registerUser">Usuario</label>
+                        <input 
+                            type="text" 
+                            id="registerUser" 
+                            placeholder="Elige un usuario (mín. 3 caracteres)"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Contraseña</label>
+                        <input 
+                            type="password" 
+                            id="registerPassword" 
+                            placeholder="Crea una contraseña (mín. 6 caracteres)"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPasswordConfirm">Confirmar Contraseña</label>
+                        <input 
+                            type="password" 
+                            id="registerPasswordConfirm" 
+                            placeholder="Confirma tu contraseña"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Registrarse
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    <p>¿Ya tienes cuenta? 
+                        <button type="button" id="switchToLogin" class="link-btn">
+                            Inicia sesión
+                        </button>
+                    </p>
+                </div>
+
+                <div id="registerError" class="alert alert-error" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA DEL DASHBOARD -->
+    <div id="dashboardScreen" class="screen">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-container">
+                <div class="header-title">
+                    <h1>Banco Digital</h1>
+                </div>
+                <button id="logoutBtn" class="btn btn-secondary">Cerrar Sesión</button>
+            </div>
+        </header>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="dashboard-container">
+            <!-- SECCIÓN DE PERFIL Y SALDO -->
+            <div class="sidebar">
+                <!-- PERFIL DE USUARIO -->
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <span id="userInitial"></span>
+                    </div>
+                    <h2 id="userName"></h2>
+                    <p class="user-id">ID: <span id="userId"></span></p>
+                </div>
+
+                <!-- SALDO PRINCIPAL -->
+                <div class="balance-card">
+                    <p class="balance-label">Saldo Total</p>
+                    <h2 class="balance-amount" id="balanceAmount">$0</h2>
+                </div>
+
+                <!-- ESTADÍSTICAS -->
+                <div class="stats-card">
+                    <div class="stat">
+                        <span class="stat-label">Transacciones</span>
+                        <span class="stat-value" id="transactionCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN DE OPERACIONES -->
+            <div class="main-content">
+                <!-- TABS DE NAVEGACIÓN -->
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="profile">
+                        👤 Perfil
+                    </button>
+                    <button class="tab-btn" data-tab="deposit">
+                        💰 Consignar
+                    </button>
+                    <button class="tab-btn" data-tab="withdraw">
+                        🏧 Retirar
+                    </button>
+                    <button class="tab-btn" data-tab="transfer">
+                        📤 Envío
+                    </button>
+                    <button class="tab-btn" data-tab="history">
+                        📋 Movimientos
+                    </button>
+                </div>
+
+                <!-- CONTENIDO DE TABS -->
+                <div class="tab-content">
+                    <!-- TAB: PERFIL -->
+                    <div id="profileTab" class="tab-pane active">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Mi Perfil</h3>
+                            </div>
+                            <div class="profile-info">
+                                <div class="info-row">
+                                    <label>Nombre de Usuario:</label>
+                                    <span id="profileUsername"></span>
+                                </div>
+                                <div class="info-row">
+                                    <label>ID de Cuenta:</label>
+                                    <span id="profileUserId"></span>
+                                </div>
+                                <div class="info-row">
+                                    <label>Saldo Disponible:</label>
+                                    <span id="profileBalance" class="balance-highlight"></span>
+                                </div>
+                                <div class="info-row">
+                                    <label>Total de Movimientos:</label>
+                                    <span id="profileTransactions">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: CONSIGNAR (DEPOSITAR) -->
+                    <div id="depositTab" class="tab-pane">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Consignar Dinero</h3>
+                                <p>Agrega fondos a tu cuenta</p>
+                            </div>
+                            <form id="depositFormElement" class="form">
+                                <div class="form-group">
+                                    <label for="depositAmount">Monto a Consignar</label>
+                                    <div class="input-group">
+                                        <span class="input-prefix">$</span>
+                                        <input 
+                                            type="text" 
+                                            id="depositAmount" 
+                                            inputmode="numeric"
+                                            placeholder="0"
+                                            required
+                                        >
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    Consignar
+                                </button>
+                            </form>
+                            <div id="depositError" class="alert alert-error" style="display: none;"></div>
+                            <div id="depositSuccess" class="alert alert-success" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: RETIRAR -->
+                    <div id="withdrawTab" class="tab-pane">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Retirar Dinero</h3>
+                                <p>Retira fondos de tu cuenta</p>
+                            </div>
+
+                            <!-- BOTONES RÁPIDOS -->
+                            <div class="quick-buttons">
+                                <button type="button" class="btn btn-outline quick-btn" data-amount="50000">
+                                    $50.000
+                                </button>
+                                <button type="button" class="btn btn-outline quick-btn" data-amount="100000">
+                                    $100.000
+                                </button>
+                                <button type="button" class="btn btn-outline quick-btn" data-amount="200000">
+                                    $200.000
+                                </button>
+                            </div>
+
+                            <div class="divider">O ingresa un monto personalizado</div>
+
+                            <form id="withdrawFormElement" class="form">
+                                <div class="form-group">
+                                    <label for="withdrawAmount">Monto a Retirar</label>
+                                    <div class="input-group">
+                                        <span class="input-prefix">$</span>
+                                        <input 
+                                            type="text" 
+                                            id="withdrawAmount" 
+                                            inputmode="numeric"
+                                            placeholder="0"
+                                            required
+                                        >
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    Retirar
+                                </button>
+                            </form>
+                            <div id="withdrawError" class="alert alert-error" style="display: none;"></div>
+                            <div id="withdrawSuccess" class="alert alert-success" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: TRANSFERENCIA -->
+                    <div id="transferTab" class="tab-pane">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Enviar Dinero</h3>
+                                <p>Transfiere dinero a otro usuario</p>
+                            </div>
+                            <form id="transferFormElement" class="form">
+                                <div class="form-group">
+                                    <label for="transferRecipient">Usuario Destino</label>
+                                    <input 
+                                        type="text" 
+                                        id="transferRecipient" 
+                                        placeholder="Ingresa el usuario destino"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="transferAmount">Monto a Enviar</label>
+                                    <div class="input-group">
+                                        <span class="input-prefix">$</span>
+                                        <input 
+                                            type="text" 
+                                            id="transferAmount" 
+                                            inputmode="numeric"
+                                            placeholder="0"
+                                            required
+                                        >
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    Enviar Dinero
+                                </button>
+                            </form>
+                            <div id="transferError" class="alert alert-error" style="display: none;"></div>
+                            <div id="transferSuccess" class="alert alert-success" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: HISTORIAL DE MOVIMIENTOS -->
+                    <div id="historyTab" class="tab-pane">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Historial de Movimientos</h3>
+                                <p>Últimas transacciones de tu cuenta</p>
+                            </div>
+                            <div id="transactionsList" class="transactions-list">
+                                <!-- Se llena dinámicamente con JavaScript -->
+                            </div>
+                            <div id="noTransactions" class="empty-state" style="display: none;">
+                                <p>No hay movimientos aún</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="storage.js"></script>
+    <script src="auth.js"></script>
+    <script src="transactions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
